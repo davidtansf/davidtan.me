@@ -1,0 +1,161 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand Province Photos | David Tan</title>
+    <meta name="description" content="One photo from every Thai province I've visited. A visual journey across Thailand.">
+    <link rel="canonical" href="https://davidtan.me/photos/">
+    <meta property="og:title" content="Thailand Province Photos | David Tan">
+    <meta property="og:description" content="One photo from every Thai province I've visited. A visual journey across Thailand.">
+    <meta property="og:url" content="https://davidtan.me/photos/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://davidtan.me/images/hero.jpeg">
+    <meta property="og:site_name" content="David Tan">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v={{ site.time | date: '%s' }}">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-REDYTVQ1E6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-REDYTVQ1E6');
+    </script>
+    <style>
+        .photo-gallery { max-width: 1200px; margin: 0 auto; padding: 2rem 3rem 5rem; }
+        .photo-meta { text-align: center; color: var(--text-light); margin-bottom: 2.5rem; font-size: 0.95rem; }
+        .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+        .photo-tile { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, var(--sand) 0%, var(--sand-dark) 100%); }
+        .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+        .photo-tile.has-photo { cursor: zoom-in; }
+        .photo-tile.has-photo:hover img { transform: scale(1.05); }
+        .photo-tile .photo-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem 1rem 0.75rem; color: #fff; font-family: 'Playfair Display', serif; font-size: 1.1rem; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent); }
+        .photo-tile.no-photo .photo-name { background: none; color: var(--ocean-deep); text-align: center; top: 50%; bottom: auto; transform: translateY(-50%); padding: 0 1rem; }
+        .photo-tile.no-photo .photo-name small { display: block; margin-top: 0.4rem; font-family: 'Lato', sans-serif; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); }
+        .photo-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 2rem; cursor: zoom-out; flex-direction: column; }
+        .photo-lightbox.open { display: flex; }
+        .photo-lightbox img { max-width: 100%; max-height: 85vh; border-radius: 4px; }
+        .photo-lightbox p { color: #fff; margin-top: 1rem; font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+        @media (max-width: 768px) {
+            .photo-gallery { padding: 1.5rem 1.25rem 4rem; }
+            .photo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="nav-header">
+        <a href="/" class="logo"><img src="/favicon.svg" alt="David Tan" class="logo-icon"></a>
+        <nav class="nav-links">
+            <a href="/blog">Blog</a>
+            <a href="/province-guides/">Province Guides</a>
+            <a href="/photos/" class="active">Photos</a>
+            <a href="/#about">About</a>
+            <a href="/blog#newsletter">Subscribe</a>
+            <a href="/consulting">Consulting</a>
+            <a href="/#contact">Contact</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="/blog">Blog</a>
+        <a href="/province-guides/">Province Guides</a>
+        <a href="/photos/" class="active">Photos</a>
+        <a href="/#about">About</a>
+        <a href="/blog#newsletter">Subscribe</a>
+        <a href="/consulting">Consulting</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+
+    <section class="blog-hero">
+        <div class="section-header">
+            <span class="section-label">Photo Gallery</span>
+            <h1>Province Photos</h1>
+            <p class="blog-intro">One photo from every Thai province I've visited.</p>
+        </div>
+    </section>
+
+    <section class="photo-gallery">
+        <p class="photo-meta"><span id="photo-count">0</span> photos from <span id="province-count">0</span> provinces visited &middot; <a href="/travel-map/">See the map</a></p>
+        <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <div class="photo-lightbox" id="lightbox">
+        <img id="lightboxImg" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> David Tan</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">&#8593;</button>
+    </footer>
+
+    <script>
+    /* Photos live at /images/provinces/<slug>.jpg  (slug = lowercase, hyphens for spaces).
+       To add a photo: drop the file into images/provinces/ using the slug below. */
+    const VISITED = [
+        "Bangkok", "Chachoengsao", "Samut Songkhram", "Nakhon Nayok", "Nonthaburi", "Pathum Thani",
+        "Samut Prakan", "Samut Sakhon", "Nakhon Pathom", "Phra Nakhon Si Ayutthaya", "Saraburi",
+        "Kanchanaburi", "Phetchaburi", "Prachuap Khiri Khan", "Chon Buri", "Rayong", "Chanthaburi",
+        "Trat", "Chiang Mai", "Chiang Rai", "Loei", "Nong Khai", "Khon Kaen", "Chaiyaphum",
+        "Nakhon Ratchasima", "Chumphon", "Surat Thani", "Phuket", "Krabi", "Trang", "Satun",
+        "Songkhla", "Nakhon Si Thammarat", "Phatthalung", "Pattani", "Yala", "Narathiwat",
+        "Prachin Buri", "Sa Kaeo", "Lampang", "Lamphun", "Phang Nga", "Ranong", "Sukhothai",
+        "Phitsanulok", "Ratchaburi"
+    ].sort();
+
+    const grid = document.getElementById('photoGrid');
+    const lightbox = document.getElementById('lightbox');
+    let photoCount = 0;
+
+    document.getElementById('province-count').textContent = VISITED.length;
+
+    VISITED.forEach(name => {
+        const slug = name.toLowerCase().replace(/\s+/g, '-');
+        const tile = document.createElement('div');
+        tile.className = 'photo-tile no-photo';
+        tile.innerHTML = '<div class="photo-name">' + name + '<small>Photo coming soon</small></div>';
+        grid.appendChild(tile);
+
+        const img = new Image();
+        img.alt = name;
+        img.loading = 'lazy';
+        img.onload = function () {
+            photoCount++;
+            document.getElementById('photo-count').textContent = photoCount;
+            tile.className = 'photo-tile has-photo';
+            tile.innerHTML = '';
+            tile.appendChild(img);
+            const label = document.createElement('div');
+            label.className = 'photo-name';
+            label.textContent = name;
+            tile.appendChild(label);
+            tile.addEventListener('click', () => {
+                document.getElementById('lightboxImg').src = img.src;
+                document.getElementById('lightboxImg').alt = name;
+                document.getElementById('lightboxCaption').textContent = name;
+                lightbox.classList.add('open');
+            });
+        };
+        img.src = '/images/provinces/' + slug + '.jpg';
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+    </script>
+    <script src="/script.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
